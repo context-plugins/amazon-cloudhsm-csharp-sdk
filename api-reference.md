@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<DeleteBackupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BackupApi.DeleteBackupAsResult(new DeleteBackupOperationRequest
+{
+    XAmzTarget = XAmzTarget.BaldrApiServiceDeleteBackup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<DeleteBackupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteBackupError](src/AmazonCloudhsm/Errors/DeleteBackupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteBackupError&gt;&gt; DeleteBackupAsResult(DeleteBackupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,29 @@ catch (ApiException<DescribeBackupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BackupApi.DescribeBackupsAsResult(new DescribeBackupsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeBackups.BaldrApiServiceDescribeBackups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +185,8 @@ catch (ApiException<DescribeBackupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DescribeBackupsError](src/AmazonCloudhsm/Errors/DescribeBackupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeBackupsError&gt;&gt; DescribeBackupsAsResult(DescribeBackupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +237,29 @@ catch (ApiException<RestoreBackupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.BackupApi.RestoreBackupAsResult(new RestoreBackupOperationRequest
+{
+    XAmzTarget = XAmzTargetRestoreBackup.BaldrApiServiceRestoreBackup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<RestoreBackupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[RestoreBackupError](src/AmazonCloudhsm/Errors/RestoreBackupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RestoreBackupError&gt;&gt; RestoreBackupAsResult(RestoreBackupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -259,6 +334,29 @@ catch (ApiException<CreateClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.CreateClusterAsResult(new CreateClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmClusterApi.BaldrApiServiceCreateCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -277,6 +375,8 @@ catch (ApiException<CreateClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[CreateClusterError](src/AmazonCloudhsm/Errors/CreateClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateClusterError&gt;&gt; CreateClusterAsResult(CreateClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +427,29 @@ catch (ApiException<DeleteClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.DeleteClusterAsResult(new DeleteClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCluster.BaldrApiServiceDeleteCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +468,8 @@ catch (ApiException<DeleteClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteClusterError](src/AmazonCloudhsm/Errors/DeleteClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteClusterError&gt;&gt; DeleteClusterAsResult(DeleteClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +520,29 @@ catch (ApiException<DescribeClustersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.DescribeClustersAsResult(new DescribeClustersOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeClusters.BaldrApiServiceDescribeClusters,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +561,8 @@ catch (ApiException<DescribeClustersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DescribeClustersError](src/AmazonCloudhsm/Errors/DescribeClustersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeClustersError&gt;&gt; DescribeClustersAsResult(DescribeClustersOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +613,29 @@ catch (ApiException<ModifyClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ClusterApi.ModifyClusterAsResult(new ModifyClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetModifyCluster.BaldrApiServiceModifyCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +654,8 @@ catch (ApiException<ModifyClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ModifyClusterError](src/AmazonCloudhsm/Errors/ModifyClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyClusterError&gt;&gt; ModifyClusterAsResult(ModifyClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -535,6 +710,29 @@ catch (ApiException<CreateHapgError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hapg.CreateHapgAsResult(new CreateHapgOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmHapgApi.CloudHsmFrontendServiceCreateHapg,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -553,6 +751,8 @@ catch (ApiException<CreateHapgError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[CreateHapgError](src/AmazonCloudhsm/Errors/CreateHapgError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateHapgError&gt;&gt; CreateHapgAsResult(CreateHapgOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -603,6 +803,29 @@ catch (ApiException<DeleteHapgError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hapg.DeleteHapgAsResult(new DeleteHapgOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteHapg.CloudHsmFrontendServiceDeleteHapg,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -621,6 +844,8 @@ catch (ApiException<DeleteHapgError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteHapgError](src/AmazonCloudhsm/Errors/DeleteHapgError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteHapgError&gt;&gt; DeleteHapgAsResult(DeleteHapgOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -671,6 +896,29 @@ catch (ApiException<DescribeHapgError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hapg.DescribeHapgAsResult(new DescribeHapgOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeHapg.CloudHsmFrontendServiceDescribeHapg,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -689,6 +937,8 @@ catch (ApiException<DescribeHapgError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DescribeHapgError](src/AmazonCloudhsm/Errors/DescribeHapgError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeHapgError&gt;&gt; DescribeHapgAsResult(DescribeHapgOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -739,6 +989,29 @@ catch (ApiException<ListHapgsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hapg.ListHapgsAsResult(new ListHapgsOperationRequest
+{
+    XAmzTarget = XAmzTargetListHapgs.CloudHsmFrontendServiceListHapgs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -757,6 +1030,8 @@ catch (ApiException<ListHapgsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListHapgsError](src/AmazonCloudhsm/Errors/ListHapgsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListHapgsError&gt;&gt; ListHapgsAsResult(ListHapgsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -807,6 +1082,29 @@ catch (ApiException<ModifyHapgError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Hapg.ModifyHapgAsResult(new ModifyHapgOperationRequest
+{
+    XAmzTarget = XAmzTargetModifyHapg.CloudHsmFrontendServiceModifyHapg,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -825,6 +1123,8 @@ catch (ApiException<ModifyHapgError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ModifyHapgError](src/AmazonCloudhsm/Errors/ModifyHapgError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyHapgError&gt;&gt; ModifyHapgAsResult(ModifyHapgOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -879,6 +1179,29 @@ catch (ApiException<CreateHsmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HsmApi.CreateHsmAsResult(new CreateHsmOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmHsmApi.CloudHsmFrontendServiceCreateHsm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -897,6 +1220,8 @@ catch (ApiException<CreateHsmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[CreateHsmError](src/AmazonCloudhsm/Errors/CreateHsmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateHsmError&gt;&gt; CreateHsmAsResult(CreateHsmOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -947,6 +1272,29 @@ catch (ApiException<DeleteHsmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HsmApi.DeleteHsmAsResult(new DeleteHsmOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteHsm.CloudHsmFrontendServiceDeleteHsm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -965,6 +1313,8 @@ catch (ApiException<DeleteHsmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteHsmError](src/AmazonCloudhsm/Errors/DeleteHsmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteHsmError&gt;&gt; DeleteHsmAsResult(DeleteHsmOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,6 +1365,29 @@ catch (ApiException<DescribeHsmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HsmApi.DescribeHsmAsResult(new DescribeHsmOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeHsm.CloudHsmFrontendServiceDescribeHsm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1033,6 +1406,8 @@ catch (ApiException<DescribeHsmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DescribeHsmError](src/AmazonCloudhsm/Errors/DescribeHsmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeHsmError&gt;&gt; DescribeHsmAsResult(DescribeHsmOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1083,6 +1458,29 @@ catch (ApiException<ListHsmsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HsmApi.ListHsmsAsResult(new ListHsmsOperationRequest
+{
+    XAmzTarget = XAmzTargetListHsms.CloudHsmFrontendServiceListHsms,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1101,6 +1499,8 @@ catch (ApiException<ListHsmsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListHsmsError](src/AmazonCloudhsm/Errors/ListHsmsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListHsmsError&gt;&gt; ListHsmsAsResult(ListHsmsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1151,6 +1551,29 @@ catch (ApiException<ModifyHsmError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.HsmApi.ModifyHsmAsResult(new ModifyHsmOperationRequest
+{
+    XAmzTarget = XAmzTargetModifyHsm.CloudHsmFrontendServiceModifyHsm,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1169,6 +1592,8 @@ catch (ApiException<ModifyHsmError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ModifyHsmError](src/AmazonCloudhsm/Errors/ModifyHsmError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyHsmError&gt;&gt; ModifyHsmAsResult(ModifyHsmOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1223,6 +1648,29 @@ catch (ApiException<CreateLunaClientError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LunaClient.CreateLunaClientAsResult(new CreateLunaClientOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmLunaClientApi.CloudHsmFrontendServiceCreateLunaClient,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1241,6 +1689,8 @@ catch (ApiException<CreateLunaClientError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[CreateLunaClientError](src/AmazonCloudhsm/Errors/CreateLunaClientError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLunaClientError&gt;&gt; CreateLunaClientAsResult(CreateLunaClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1291,6 +1741,29 @@ catch (ApiException<DeleteLunaClientError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LunaClient.DeleteLunaClientAsResult(new DeleteLunaClientOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLunaClient.CloudHsmFrontendServiceDeleteLunaClient,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1309,6 +1782,8 @@ catch (ApiException<DeleteLunaClientError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteLunaClientError](src/AmazonCloudhsm/Errors/DeleteLunaClientError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLunaClientError&gt;&gt; DeleteLunaClientAsResult(DeleteLunaClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1359,6 +1834,29 @@ catch (ApiException<DescribeLunaClientError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LunaClient.DescribeLunaClientAsResult(new DescribeLunaClientOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLunaClient.CloudHsmFrontendServiceDescribeLunaClient,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1377,6 +1875,8 @@ catch (ApiException<DescribeLunaClientError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DescribeLunaClientError](src/AmazonCloudhsm/Errors/DescribeLunaClientError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLunaClientError&gt;&gt; DescribeLunaClientAsResult(DescribeLunaClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1427,6 +1927,29 @@ catch (ApiException<ListLunaClientsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LunaClient.ListLunaClientsAsResult(new ListLunaClientsOperationRequest
+{
+    XAmzTarget = XAmzTargetListLunaClients.CloudHsmFrontendServiceListLunaClients,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1445,6 +1968,8 @@ catch (ApiException<ListLunaClientsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListLunaClientsError](src/AmazonCloudhsm/Errors/ListLunaClientsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListLunaClientsError&gt;&gt; ListLunaClientsAsResult(ListLunaClientsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1495,6 +2020,29 @@ catch (ApiException<ModifyLunaClientError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LunaClient.ModifyLunaClientAsResult(new ModifyLunaClientOperationRequest
+{
+    XAmzTarget = XAmzTargetModifyLunaClient.CloudHsmFrontendServiceModifyLunaClient,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1513,6 +2061,8 @@ catch (ApiException<ModifyLunaClientError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ModifyLunaClientError](src/AmazonCloudhsm/Errors/ModifyLunaClientError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyLunaClientError&gt;&gt; ModifyLunaClientAsResult(ModifyLunaClientOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1567,6 +2117,29 @@ catch (ApiException<CopyBackupToRegionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CopyBackupToRegionAsResult(new CopyBackupToRegionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmOperationsApi.BaldrApiServiceCopyBackupToRegion,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1585,6 +2158,8 @@ catch (ApiException<CopyBackupToRegionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[CopyBackupToRegionError](src/AmazonCloudhsm/Errors/CopyBackupToRegionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CopyBackupToRegionError&gt;&gt; CopyBackupToRegionAsResult(CopyBackupToRegionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1635,6 +2210,29 @@ catch (ApiException<GetConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetConfigAsResult(new GetConfigOperationRequest
+{
+    XAmzTarget = XAmzTargetGetConfig.CloudHsmFrontendServiceGetConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1653,6 +2251,8 @@ catch (ApiException<GetConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[GetConfigError](src/AmazonCloudhsm/Errors/GetConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetConfigError&gt;&gt; GetConfigAsResult(GetConfigOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1703,6 +2303,29 @@ catch (ApiException<InitializeClusterError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.InitializeClusterAsResult(new InitializeClusterOperationRequest
+{
+    XAmzTarget = XAmzTargetInitializeCluster.BaldrApiServiceInitializeCluster,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1721,6 +2344,8 @@ catch (ApiException<InitializeClusterError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[InitializeClusterError](src/AmazonCloudhsm/Errors/InitializeClusterError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, InitializeClusterError&gt;&gt; InitializeClusterAsResult(InitializeClusterOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1771,6 +2396,29 @@ catch (ApiException<ListAvailableZonesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAvailableZonesAsResult(new ListAvailableZonesRequest
+{
+    XAmzTarget = XAmzTargetListAvailableZones.CloudHsmFrontendServiceListAvailableZones,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1789,6 +2437,8 @@ catch (ApiException<ListAvailableZonesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListAvailableZonesError](src/AmazonCloudhsm/Errors/ListAvailableZonesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAvailableZonesError&gt;&gt; ListAvailableZonesAsResult(ListAvailableZonesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1839,6 +2489,29 @@ catch (ApiException<ModifyBackupAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyBackupAttributesAsResult(new ModifyBackupAttributesOperationRequest
+{
+    XAmzTarget = XAmzTargetModifyBackupAttributes.BaldrApiServiceModifyBackupAttributes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1857,6 +2530,8 @@ catch (ApiException<ModifyBackupAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ModifyBackupAttributesError](src/AmazonCloudhsm/Errors/ModifyBackupAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyBackupAttributesError&gt;&gt; ModifyBackupAttributesAsResult(ModifyBackupAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1907,6 +2582,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.BaldrApiServiceTagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1925,6 +2623,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonCloudhsm/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1975,6 +2675,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.BaldrApiServiceUntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1993,6 +2716,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonCloudhsm/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2047,6 +2772,29 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicy.DeleteResourcePolicyAsResult(new DeleteResourcePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmResourcePolicyApi.BaldrApiServiceDeleteResourcePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2065,6 +2813,8 @@ catch (ApiException<DeleteResourcePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[DeleteResourcePolicyError](src/AmazonCloudhsm/Errors/DeleteResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResourcePolicyError&gt;&gt; DeleteResourcePolicyAsResult(DeleteResourcePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2115,6 +2865,29 @@ catch (ApiException<GetResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicy.GetResourcePolicyAsResult(new GetResourcePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetGetResourcePolicy.BaldrApiServiceGetResourcePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2133,6 +2906,8 @@ catch (ApiException<GetResourcePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[GetResourcePolicyError](src/AmazonCloudhsm/Errors/GetResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetResourcePolicyError&gt;&gt; GetResourcePolicyAsResult(GetResourcePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2183,6 +2958,29 @@ catch (ApiException<PutResourcePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResourcePolicy.PutResourcePolicyAsResult(new PutResourcePolicyOperationRequest
+{
+    XAmzTarget = XAmzTargetPutResourcePolicy.BaldrApiServicePutResourcePolicy,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2201,6 +2999,8 @@ catch (ApiException<PutResourcePolicyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[PutResourcePolicyError](src/AmazonCloudhsm/Errors/PutResourcePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutResourcePolicyError&gt;&gt; PutResourcePolicyAsResult(PutResourcePolicyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2255,6 +3055,29 @@ catch (ApiException<AddTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.AddTagsToResourceAsResult(new AddTagsToResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonCloudHsmTagApi.CloudHsmFrontendServiceAddTagsToResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2273,6 +3096,8 @@ catch (ApiException<AddTagsToResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[AddTagsToResourceError](src/AmazonCloudhsm/Errors/AddTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToResourceError&gt;&gt; AddTagsToResourceAsResult(AddTagsToResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2323,6 +3148,29 @@ catch (ApiException<ListTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.ListTagsAsResult(new ListTagsOperationRequest
+{
+    XAmzTarget = XAmzTargetListTags.BaldrApiServiceListTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2341,6 +3189,8 @@ catch (ApiException<ListTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListTagsError](src/AmazonCloudhsm/Errors/ListTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsError&gt;&gt; ListTagsAsResult(ListTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2391,6 +3241,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.ListTagsForResourceAsResult(new ListTagsForResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.CloudHsmFrontendServiceListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2409,6 +3282,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonCloudhsm/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2459,6 +3334,29 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TagApi.RemoveTagsFromResourceAsResult(new RemoveTagsFromResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetRemoveTagsFromResource.CloudHsmFrontendServiceRemoveTagsFromResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2477,6 +3375,8 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCloudhsm/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromResourceError](src/AmazonCloudhsm/Errors/RemoveTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromResourceError&gt;&gt; RemoveTagsFromResourceAsResult(RemoveTagsFromResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

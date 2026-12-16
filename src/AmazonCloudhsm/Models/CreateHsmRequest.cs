@@ -50,8 +50,9 @@ public record CreateHsmRequest
     [JsonPropertyName("ExternalId")]
     public string? ExternalId { get; init; }
 
+    [JsonInclude]
     [JsonPropertyName("SubscriptionType")]
-    public string SubscriptionType { get; } = "PRODUCTION";
+    public string SubscriptionType { get; private init; } = "PRODUCTION";
 
     /// <summary>
     /// A user-defined token to ensure idempotence. Subsequent calls to this operation with the same token will be ignored.
